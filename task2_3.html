@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 2.3</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <svg id="s" width="800" height="450"></svg><br /><button id="b">
+            Запустити анімацію
+        </button>
+        <script>
+            // Дані та код візуалізації
+
+            const D = [
+                ['Фільм А', 6.5, 8.2],
+                ['Фільм Б', 7.1, 7.8],
+                ['Фільм В', 5.9, 6.7],
+                ['Фільм Г', 8.3, 9.1],
+                ['Фільм Д', 4.2, 5.5],
+            ];
+            const s = d3.select('#s'),
+                x = d3
+                    .scaleBand(
+                        D.map((d) => d[0]),
+                        [50, 780],
+                    )
+                    .padding(0.3),
+                y = d3.scaleLinear([0, 10], [400, 30]);
+            let k = 1;
+            s.append('g').attr('transform', 'translate(0,400)').call(d3.axisBottom(x));
+            s.append('g').attr('transform', 'translate(50,0)').call(d3.axisLeft(y));
+            const r = s
+                .selectAll('.r')
+                .data(D)
+                .join('rect')
+                .attr('x', (d) => x(d[0]))
+                .attr('width', x.bandwidth())
+                .attr('y', (d) => y(d[1]))
+                .attr('height', (d) => 400 - y(d[1]))
+                .attr('fill', '#5f3dc4');
+            const t = s
+                .selectAll('.v')
+                .data(D)
+                .join('text')
+                .attr('x', (d) => x(d[0]) + x.bandwidth() / 2)
+                .attr('y', (d) => y(d[1]) - 6)
+                .attr('text-anchor', 'middle')
+                .text((d) => d[1]);
+
+            // Анімація за натисканням кнопки
+            d3.select('#b').on('click', () => {
+                k = 3 - k;
+                r.transition()
+                    .duration(1500)
+                    .ease(d3.easeCubicInOut)
+                    .attr('y', (d) => y(d[k]))
+                    .attr('height', (d) => 400 - y(d[k]));
+                t.transition()
+                    .duration(1500)
+                    .attr('y', (d) => y(d[k]) - 6)
+                    .text((d) => d[k]);
+            });
+        </script>
+    </body>
+</html>

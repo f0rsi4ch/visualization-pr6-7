@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 1.1</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div style="width: 800px"><canvas id="c"></canvas></div>
+        <script>
+            // Дані та код візуалізації
+
+            // Створення діаграми
+            new Chart(document.getElementById('c'), {
+                type: 'line',
+                data: {
+                    labels: 'Січ,Лют,Бер,Кві,Тра,Чер,Лип,Сер,Вер,Жов,Лис,Гру'.split(','),
+                    datasets: [
+                        {
+                            label: 'Фактичні продажі',
+                            data: [
+                                120, 135, 145, 160, 175, 190, 185, 200, 210, 225, 240,
+                                255,
+                            ],
+                            borderColor: '#1d4ed8',
+                        },
+                        {
+                            label: 'Тренд',
+                            data: [
+                                115, 125, 135, 145, 155, 165, 175, 185, 195, 205, 215,
+                                225,
+                            ],
+                            borderColor: '#ea580c',
+                            borderDash: [6, 6],
+                        },
+                    ],
+                },
+                options: {
+                    plugins: {
+                        title: { display: true, text: 'Продажі компанії за рік' },
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Місяць' } },
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'тис. грн' },
+                        },
+                    },
+                },
+            });
+        </script>
+    </body>
+</html>

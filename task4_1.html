@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 4.1</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.0/apexcharts.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+
+            // Створення та відображення графіка
+            new ApexCharts(document.getElementById('c'), {
+                chart: {
+                    type: 'area',
+                    height: 450,
+                    animations: { enabled: true, speed: 800 },
+                },
+                series: [
+                    {
+                        name: 'Прибуток, млн грн',
+                        data: [12.5, 15.8, 18.2, 22.1, 16.7, 19.4, 24.6, 28.3],
+                    },
+                ],
+                xaxis: {
+                    categories: [
+                        'Q1 2022',
+                        'Q2 2022',
+                        'Q3 2022',
+                        'Q4 2022',
+                        'Q1 2023',
+                        'Q2 2023',
+                        'Q3 2023',
+                        'Q4 2023',
+                    ],
+                },
+                yaxis: { title: { text: 'млн грн' } },
+                colors: ['#0ca678'],
+                stroke: { curve: 'smooth' },
+                dataLabels: { enabled: false },
+                fill: {
+                    type: 'gradient',
+                    gradient: { type: 'vertical', opacityFrom: 0.9, opacityTo: 0.1 },
+                },
+                title: { text: 'Прибуток компанії по кварталах' },
+            }).render();
+        </script>
+    </body>
+</html>

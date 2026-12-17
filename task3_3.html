@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 3.3</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+
+            // Побудова графіка
+            Plotly.newPlot(
+                'c',
+                Object.entries({
+                    Математика: [85, 90, 78, 92, 88, 76, 94, 82, 87, 91],
+                    Фізика: [72, 85, 69, 88, 91, 74, 86, 79, 83, 77],
+                    Хімія: [88, 92, 85, 89, 94, 87, 91, 86, 90, 93],
+                    Біологія: [76, 82, 79, 85, 88, 74, 86, 81, 84, 80],
+                }).map(([name, y]) => ({
+                    type: 'box',
+                    name,
+                    y,
+                    boxpoints: 'all',
+                    jitter: 0.4,
+                })),
+                {
+                    title: 'Оцінки студентів',
+                    showlegend: true,
+                    xaxis: { title: 'Предмет' },
+                    yaxis: { title: 'Оцінка' },
+                },
+            );
+        </script>
+    </body>
+</html>

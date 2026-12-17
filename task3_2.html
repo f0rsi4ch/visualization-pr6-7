@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 3.2</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+            const n = ['Температура', 'Вологість', 'Тиск', 'Швидкість вітру'],
+                z = [
+                    [1, -0.7, 0.3, 0.1],
+                    [-0.7, 1, -0.2, -0.4],
+                    [0.3, -0.2, 1, 0.6],
+                    [0.1, -0.4, 0.6, 1],
+                ];
+            // Побудова графіка
+            Plotly.newPlot(
+                'c',
+                [
+                    {
+                        type: 'heatmap',
+                        x: n,
+                        y: n,
+                        z,
+                        colorscale: 'RdBu',
+                        zmin: -1,
+                        zmax: 1,
+                        text: z,
+                        texttemplate: '%{text}',
+                    },
+                ],
+                {
+                    title: 'Кореляційна матриця',
+                    margin: { l: 140 },
+                    xaxis: { title: 'Показник' },
+                    yaxis: { autorange: 'reversed' },
+                },
+            );
+        </script>
+    </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 4.3</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.0/apexcharts.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+
+            // Створення та відображення графіка
+            new ApexCharts(document.getElementById('c'), {
+                chart: { type: 'candlestick', height: 450 },
+                series: [
+                    {
+                        data: [
+                            [100, 105, 98, 103],
+                            [103, 108, 101, 106],
+                            [106, 109, 104, 105],
+                            [105, 107, 102, 104],
+                            [104, 110, 103, 108],
+                            [108, 112, 106, 111],
+                            [111, 114, 109, 110],
+                        ].map((y, i) => ({ x: Date.UTC(2023, 0, i + 1), y })),
+                    },
+                ],
+                xaxis: { type: 'datetime' },
+                plotOptions: {
+                    candlestick: { colors: { upward: '#2b8a3e', downward: '#c92a2a' } },
+                },
+                tooltip: { enabled: true },
+                title: { text: 'Ціна акцій' },
+            }).render();
+        </script>
+    </body>
+</html>

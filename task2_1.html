@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 2.1</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <svg id="s" width="800" height="500"></svg>
+        <div
+            id="t"
+            style="
+                position: absolute;
+                opacity: 0;
+                background: #222;
+                color: #fff;
+                padding: 8px;
+                border-radius: 5px;
+                pointer-events: none;
+            "
+        ></div>
+        <script>
+            // Дані та код візуалізації
+
+            const D = [
+                ['Олександр', 175, 70, 'Чоловік'],
+                ['Марія', 165, 55, 'Жінка'],
+                ['Петро', 180, 85, 'Чоловік'],
+                ['Анна', 160, 50, 'Жінка'],
+                ['Сергій', 185, 90, 'Чоловік'],
+                ['Катерина', 170, 60, 'Жінка'],
+                ['Дмитро', 178, 75, 'Чоловік'],
+                ['Олена', 168, 58, 'Жінка'],
+            ];
+            const s = d3.select('#s'),
+                x = d3.scaleLinear([155, 190], [60, 760]),
+                y = d3.scaleLinear([45, 95], [440, 40]),
+                col = { Чоловік: '#0b7285', Жінка: '#c2255c' };
+            s.append('g').attr('transform', 'translate(0,440)').call(d3.axisBottom(x));
+            s.append('g').attr('transform', 'translate(60,0)').call(d3.axisLeft(y));
+            const tx = (a, b, t) => s.append('text').attr('x', a).attr('y', b).text(t);
+            tx(370, 480, 'Зріст (см)');
+            tx(20, 25, 'Вага (кг)');
+            Object.entries(col).forEach(([k, c], i) => {
+                s.append('circle')
+                    .attr('cx', 90)
+                    .attr('cy', 55 + i * 22)
+                    .attr('r', 7)
+                    .attr('fill', c);
+                tx(104, 60 + i * 22, k);
+            });
+            s.selectAll('.dot')
+                .data(D)
+                .join('circle')
+                .attr('class', 'dot')
+                .attr('cx', (d) => x(d[1]))
+                .attr('cy', (d) => y(d[2]))
+                .attr('r', 9)
+                .attr('fill', (d) => col[d[3]])
+
+                // Підказка при наведенні
+                .on('mouseover', (e, d) =>
+                    d3
+                        .select('#t')
+                        .style('opacity', 1)
+                        .html(
+                            `${d[0]}<br>Зріст: ${d[1]} см<br>Вага: ${d[2]} кг<br>Стать: ${d[3]}`,
+                        )
+                        .style('left', e.pageX + 12 + 'px')
+                        .style('top', e.pageY - 20 + 'px'),
+                )
+                .on('mouseout', () => d3.select('#t').style('opacity', 0));
+        </script>
+    </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 1.2</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div style="width: 600px"><canvas id="c"></canvas></div>
+        <script>
+            // Дані та код візуалізації
+            const v = [8000, 12000, 3000, 2000, 1500, 3500],
+                n = ['Продукти', 'Житло', 'Транспорт', 'Розваги', 'Одяг', 'Інше'];
+            // Створення діаграми
+            new Chart(document.getElementById('c'), {
+                type: 'pie',
+                data: {
+                    labels: n.map((s, i) => s + ' — ' + (v[i] / 300).toFixed(1) + '%'),
+                    datasets: [
+                        {
+                            data: v,
+                            backgroundColor: [
+                                '#2a9d8f',
+                                '#264653',
+                                '#e9c46a',
+                                '#f4a261',
+                                '#e76f51',
+                                '#8d99ae',
+                            ],
+                        },
+                    ],
+                },
+                options: {
+                    plugins: {
+                        title: { display: true, text: 'Розподіл сімейного бюджету' },
+                        legend: { position: 'right' },
+                    },
+                },
+                plugins: [
+                    {
+                        id: 'p',
+                        afterDatasetsDraw(ch) {
+                            const x = ch.ctx;
+                            x.fillStyle = '#fff';
+                            x.font = 'bold 14px Arial';
+                            x.textAlign = 'center';
+                            ch.getDatasetMeta(0).data.forEach((a, i) => {
+                                const q = a.tooltipPosition();
+                                x.fillText((v[i] / 300).toFixed(1) + '%', q.x, q.y);
+                            });
+                        },
+                    },
+                ],
+            });
+        </script>
+    </body>
+</html>

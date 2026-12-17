@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 4.2</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.0/apexcharts.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+
+            // Створення та відображення графіка
+            new ApexCharts(document.getElementById('c'), {
+                chart: { type: 'radialBar', height: 480 },
+                series: [87, 73, 92, 68],
+                labels: ['Продажі', 'Маркетинг', 'IT', 'HR'],
+                colors: ['#1c7ed6', '#f08c00', '#2f9e44', '#ae3ec9'],
+                legend: {
+                    show: true,
+                    position: 'right',
+                    formatter: (n, o) =>
+                        n + ': ' + o.w.globals.series[o.seriesIndex] + '%',
+                },
+                plotOptions: {
+                    radialBar: {
+                        hollow: { size: '35%' },
+                        dataLabels: {
+                            total: {
+                                show: true,
+                                label: 'Середнє',
+                                formatter: () => '80%',
+                            },
+                        },
+                    },
+                },
+                title: { text: 'Прогрес виконання цілей відділів' },
+            }).render();
+        </script>
+    </body>
+</html>

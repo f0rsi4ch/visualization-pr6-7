@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 2.2</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <svg id="s" width="800" height="500"></svg>
+        <script>
+            // Дані та код візуалізації
+
+            const col = {
+                    Розробники: '#1971c2',
+                    Дизайнери: '#e8590c',
+                    Менеджери: '#2f9e44',
+                },
+                lc = { Співпраця: '#1971c2', Команда: '#e8590c', Проект: '#2f9e44' },
+                dash = { Співпраця: '', Команда: '8 5', Проект: '2 4' };
+            const N = [
+                [1, 'Олег', 'Розробники'],
+                [2, 'Анна', 'Дизайнери'],
+                [3, 'Петро', 'Менеджери'],
+                [4, 'Марія', 'Розробники'],
+                [5, 'Іван', 'Дизайнери'],
+            ].map(([id, n, g]) => ({ id, n, g }));
+            const E = [
+                [1, 2, 'Співпраця'],
+                [1, 4, 'Команда'],
+                [2, 3, 'Проект'],
+                [2, 5, 'Команда'],
+                [3, 4, 'Проект'],
+            ].map(([source, target, t]) => ({ source, target, t }));
+            const s = d3.select('#s'),
+                l = s
+                    .selectAll('.l')
+                    .data(E)
+                    .join('line')
+                    .attr('stroke', (d) => lc[d.t])
+                    .attr('stroke-width', 3)
+                    .attr('stroke-dasharray', (d) => dash[d.t]);
+            const g = s.selectAll('.n').data(N).join('g').style('cursor', 'grab');
+            g.append('circle')
+                .attr('r', 26)
+                .attr('fill', (d) => col[d.g]);
+            g.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('dy', 5)
+                .attr('fill', '#fff')
+                .text((d) => d.n);
+            [...Object.entries(col), ...Object.entries(lc)].forEach(([k, c], i) => {
+                s.append('line')
+                    .attr('x1', 15)
+                    .attr('x2', 45)
+                    .attr('y1', 20 + i * 22)
+                    .attr('y2', 20 + i * 22)
+                    .attr('stroke', c)
+                    .attr('stroke-width', i < 3 ? 12 : 3)
+                    .attr('stroke-dasharray', i < 3 ? '' : dash[k]);
+                s.append('text')
+                    .attr('x', 55)
+                    .attr('y', 25 + i * 22)
+                    .text(k);
+            });
+
+            // Фізична симуляція графа
+            const sim = d3
+                .forceSimulation(N)
+                .force(
+                    'l',
+                    d3
+                        .forceLink(E)
+                        .id((d) => d.id)
+                        .distance(150),
+                )
+                .force('c', d3.forceManyBody().strength(-500))
+                .force('m', d3.forceCenter(430, 260))
+                .on('tick', () => {
+                    l.attr('x1', (d) => d.source.x)
+                        .attr('y1', (d) => d.source.y)
+                        .attr('x2', (d) => d.target.x)
+                        .attr('y2', (d) => d.target.y);
+                    g.attr('transform', (d) => `translate(${d.x},${d.y})`);
+                });
+
+            // Перетягування вузлів
+            g.call(
+                d3
+                    .drag()
+                    .on('start', (e, d) => {
+                        sim.alphaTarget(0.3).restart();
+                        d.fx = d.x;
+                        d.fy = d.y;
+                    })
+                    .on('drag', (e, d) => {
+                        d.fx = e.x;
+                        d.fy = e.y;
+                    })
+                    .on('end', (e, d) => {
+                        sim.alphaTarget(0);
+                        d.fx = d.fy = null;
+                    }),
+            );
+        </script>
+    </body>
+</html>

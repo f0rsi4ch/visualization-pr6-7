@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Завдання 3.1</title>
+        <!-- Підключення бібліотеки через CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+    </head>
+    <body style="font-family: Arial; background: #fff">
+        <!-- Контейнер для графіка -->
+        <div id="c" style="width: 800px; height: 500px"></div>
+        <script>
+            // Дані та код візуалізації
+            const v = (d3) => 0,
+                a = Array.from({ length: 50 }, (_, i) => -5 + (10 * i) / 49);
+            // Побудова графіка
+            Plotly.newPlot(
+                'c',
+                [
+                    {
+                        type: 'surface',
+                        x: a,
+                        y: a,
+                        z: a.map((y) => a.map((x) => x * x + y * y)),
+                        colorscale: 'Viridis',
+                    },
+                ],
+                { title: 'z = x² + y²' },
+            );
+        </script>
+    </body>
+</html>
